@@ -5,7 +5,7 @@ defmodule RunnyWeb.ActivityLiveTest do
   import Runny.ActivitiesFixtures
 
   @create_attrs %{
-    type: "some type",
+    type: "Run",
     start_time: "2026-07-29T10:48:00Z",
     end_time: "2026-07-29T10:48:00Z",
     distance: 120.5,
@@ -13,7 +13,7 @@ defmodule RunnyWeb.ActivityLiveTest do
     data_file: "some data_file"
   }
   @update_attrs %{
-    type: "some updated type",
+    type: "Trail Run",
     start_time: "2026-07-30T10:48:00Z",
     end_time: "2026-07-30T10:48:00Z",
     distance: 456.7,
@@ -70,7 +70,7 @@ defmodule RunnyWeb.ActivityLiveTest do
 
       html = render(index_live)
       assert html =~ "Activity created successfully"
-      assert html =~ "some type"
+      assert html =~ "Run"
     end
 
     test "updates activity in listing", %{conn: conn, activity: activity} do
@@ -96,7 +96,7 @@ defmodule RunnyWeb.ActivityLiveTest do
 
       html = render(index_live)
       assert html =~ "Activity updated successfully"
-      assert html =~ "some updated type"
+      assert html =~ "Trail Run"
     end
 
     test "deletes activity in listing", %{conn: conn, activity: activity} do
@@ -140,7 +140,7 @@ defmodule RunnyWeb.ActivityLiveTest do
 
       html = render(show_live)
       assert html =~ "Activity updated successfully"
-      assert html =~ "some updated type"
+      assert html =~ "Trail Run"
     end
   end
 end

@@ -10,7 +10,10 @@ defmodule Runny.GearItems.GearItem do
     field :picture, :string
     field :user_id, :id
 
-    has_many :activity_gear_items, Runny.ActivityGearItems.ActivityGearItem
+    many_to_many :activities,
+                 Runny.Activities.Activity,
+                 join_through: Runny.ActivityGearItems.ActivityGearItem,
+                 on_replace: :delete
 
     timestamps(type: :utc_datetime)
   end

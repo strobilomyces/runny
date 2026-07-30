@@ -9,6 +9,12 @@ defmodule Runny.Accounts.User do
     field :confirmed_at, :utc_datetime
     field :authenticated_at, :utc_datetime, virtual: true
 
+    field :display_name, :string
+    field :role, :string
+    field :photo_file, :string
+
+    has_many :activities, Runny.Activities.Activity
+
     timestamps(type: :utc_datetime)
   end
 
@@ -25,14 +31,15 @@ defmodule Runny.Accounts.User do
   """
   def email_changeset(user, attrs, opts \\ []) do
     user
-    |> cast(attrs, [:email])
+    |> cast(attrs, [:email, :display_name, :role, :photo_file])
+    |> validate_required([:email, :display_name])
+    |> unique_constraint(:display_name)
     |> validate_email(opts)
   end
 
   defp validate_email(changeset, opts) do
     changeset =
       changeset
-      |> validate_required([:email])
       |> validate_format(:email, ~r/^[^@,;\s]+@[^@,;\s]+$/,
         message: "must have the @ sign and no spaces"
       )

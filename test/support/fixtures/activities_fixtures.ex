@@ -15,7 +15,7 @@ defmodule Runny.ActivitiesFixtures do
         end_time: ~U[2026-07-29 10:48:00Z],
         notes: "some notes",
         start_time: ~U[2026-07-29 10:48:00Z],
-        type: "some type"
+        type: "Run"
       })
 
     {:ok, activity} = Runny.Activities.create_activity(scope, attrs)

@@ -9,12 +9,14 @@ defmodule Runny.AccountsFixtures do
   alias Runny.Accounts
   alias Runny.Accounts.Scope
 
-  def unique_user_email, do: "user#{System.unique_integer()}@example.com"
+  def unique_display_name, do: "user#{System.unique_integer()}"
+  def unique_user_email, do: "#{unique_display_name()}@example.com"
   def valid_user_password, do: "hello world!"
 
   def valid_user_attributes(attrs \\ %{}) do
     Enum.into(attrs, %{
-      email: unique_user_email()
+      email: unique_user_email(),
+      display_name: unique_display_name()
     })
   end
 

@@ -32,7 +32,7 @@ defmodule Runny.Activities do
   end
 
   @doc """
-  Returns the list of activities.
+  Returns the list of activities for a user
 
   ## Examples
 
@@ -42,6 +42,22 @@ defmodule Runny.Activities do
   """
   def list_activities(%Scope{} = scope) do
     Repo.all_by(Activity, user_id: scope.user.id)
+    |> Repo.preload(:gear_items)
+  end
+
+  @doc """
+  Returns the list of all public activities.
+
+  ## Examples
+
+      iex> list_public_activities(scope)
+      [%Activity{}, ...]
+
+  """
+  def list_public_activities() do
+    Activity
+    |> preload([:user, :gear_items])
+    |> Repo.all()
   end
 
   @doc """
@@ -60,6 +76,7 @@ defmodule Runny.Activities do
   """
   def get_activity!(%Scope{} = scope, id) do
     Repo.get_by!(Activity, id: id, user_id: scope.user.id)
+    |> Repo.preload(:gear_items)
   end
 
   @doc """

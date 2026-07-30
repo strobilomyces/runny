@@ -4,9 +4,7 @@ defmodule Runny.ActivityGearItems.ActivityGearItem do
 
   schema "activity_gear_items" do
     belongs_to :activity, Runny.Activities.Activity
-    belongs_to :gear_item, Runny.GearItems.GearItemLive
-
-    timestamps(type: :utc_datetime)
+    belongs_to :gear_item, Runny.GearItems.GearItem
   end
 
   @doc false

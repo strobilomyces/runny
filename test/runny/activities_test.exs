@@ -21,16 +21,18 @@ defmodule Runny.ActivitiesTest do
     test "list_activities/1 returns all scoped activities" do
       scope = user_scope_fixture()
       other_scope = user_scope_fixture()
-      activity = activity_fixture(scope)
-      other_activity = activity_fixture(other_scope)
+      activity = activity_fixture(scope) |> Repo.preload(:gear_items)
+      other_activity = activity_fixture(other_scope) |> Repo.preload(:gear_items)
+
       assert Activities.list_activities(scope) == [activity]
       assert Activities.list_activities(other_scope) == [other_activity]
     end
 
     test "get_activity!/2 returns the activity with given id" do
       scope = user_scope_fixture()
-      activity = activity_fixture(scope)
+      activity = activity_fixture(scope) |> Repo.preload(:gear_items)
       other_scope = user_scope_fixture()
+
       assert Activities.get_activity!(scope, activity.id) == activity
 
       assert_raise Ecto.NoResultsError, fn ->
@@ -101,7 +103,7 @@ defmodule Runny.ActivitiesTest do
 
     test "update_activity/3 with invalid data returns error changeset" do
       scope = user_scope_fixture()
-      activity = activity_fixture(scope)
+      activity = activity_fixture(scope) |> Repo.preload(:gear_items)
 
       assert {:error, %Ecto.Changeset{}} =
                Activities.update_activity(scope, activity, @invalid_attrs)

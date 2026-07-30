@@ -14,12 +14,27 @@ defmodule RunnyWeb.ActivityLive.Form do
       </.header>
 
       <.form for={@form} id="activity-form" phx-change="validate" phx-submit="save">
-        <.input field={@form[:type]} type="text" label="Type" />
+        <.input
+          field={@form[:type]}
+          type="select"
+          label="Type"
+          options={activity_types()}
+        />
+
         <.input field={@form[:start_time]} type="datetime-local" label="Start time" />
         <.input field={@form[:end_time]} type="datetime-local" label="End time" />
         <.input field={@form[:distance]} type="number" label="Distance" step="any" />
         <.input field={@form[:notes]} type="textarea" label="Notes" />
         <.input field={@form[:data_file]} type="text" label="Data file" />
+
+        <.input
+          field={@form[:gear_item_ids]}
+          type="select"
+          multiple
+          options={@gear_items}
+          label="Gear Items"
+        />
+
         <footer>
           <.button phx-disable-with="Saving..." variant="primary">Save Activity</.button>
           <.button navigate={return_path(@current_scope, @return_to, @activity)}>Cancel</.button>
@@ -34,6 +49,7 @@ defmodule RunnyWeb.ActivityLive.Form do
     {:ok,
      socket
      |> assign(:return_to, return_to(params["return_to"]))
+     |> assign(:gear_items, gear_items(socket.assigns.current_scope))
      |> apply_action(socket.assigns.live_action, params)}
   end
 
@@ -106,6 +122,19 @@ defmodule RunnyWeb.ActivityLive.Form do
       {:error, %Ecto.Changeset{} = changeset} ->
         {:noreply, assign(socket, form: to_form(changeset))}
     end
+  end
+
+  defp activity_types do
+    [
+      "": "",
+      Run: "Run",
+      "Trail Run": "Trail Run"
+    ]
+  end
+
+  defp gear_items(scope) do
+    Runny.GearItems.list_gear_items(scope)
+    |> Enum.map(&{&1.name, &1.id})
   end
 
   defp return_path(_scope, "index", _activity), do: ~p"/activities"
