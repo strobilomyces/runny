@@ -172,10 +172,21 @@ defmodule RunnyWeb.ActivityLive.Form do
   end
 
   defp consume_data_file(socket) do
-    consume_uploaded_entries(socket, :data_file_upload, fn %{path: path}, _entry ->
-      dest = Path.join([:code.priv_dir(:runny), "static", "uploads", Path.basename(path)])
+    consume_uploaded_entries(socket, :data_file_upload, fn %{path: path}, entry ->
+      data_file = Path.basename(path) <> Path.extname(entry.client_name)
+
+      env = Application.get_env(:runny, :env)
+
+      dest =
+        if env == :dev || env == :test do
+          Path.join("priv/static/uploads", data_file)
+        else
+          Path.join("/app/uploads", data_file)
+        end
+
       File.cp!(path, dest)
-      {:ok, "/uploads/#{Path.basename(dest)}"}
+
+      {:ok, "/uploads/#{data_file}"}
     end)
     |> List.first()
   end
