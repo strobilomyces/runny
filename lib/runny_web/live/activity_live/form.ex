@@ -32,6 +32,7 @@ defmodule RunnyWeb.ActivityLive.Form do
           type="select"
           multiple
           options={@gear_items}
+          value={Phoenix.HTML.Form.input_value(@form, :gear_item_ids) || []}
           label="Gear Items"
         />
 

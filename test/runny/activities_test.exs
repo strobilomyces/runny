@@ -24,8 +24,11 @@ defmodule Runny.ActivitiesTest do
       activity = activity_fixture(scope) |> Repo.preload(:gear_items)
       other_activity = activity_fixture(other_scope) |> Repo.preload(:gear_items)
 
-      assert Activities.list_activities(scope) == [activity]
-      assert Activities.list_activities(other_scope) == [other_activity]
+      activity_minus_gear_ids = %{activity | gear_item_ids: nil}
+      other_activity_minus_gear_ids = %{other_activity | gear_item_ids: nil}
+
+      assert Activities.list_activities(scope) == [activity_minus_gear_ids]
+      assert Activities.list_activities(other_scope) == [other_activity_minus_gear_ids]
     end
 
     test "get_activity!/2 returns the activity with given id" do
@@ -33,7 +36,9 @@ defmodule Runny.ActivitiesTest do
       activity = activity_fixture(scope) |> Repo.preload(:gear_items)
       other_scope = user_scope_fixture()
 
-      assert Activities.get_activity!(scope, activity.id) == activity
+      activity_minus_gear_ids = %{activity | gear_item_ids: nil}
+
+      assert Activities.get_activity!(scope, activity.id) == activity_minus_gear_ids
 
       assert_raise Ecto.NoResultsError, fn ->
         Activities.get_activity!(other_scope, activity.id)
@@ -105,10 +110,12 @@ defmodule Runny.ActivitiesTest do
       scope = user_scope_fixture()
       activity = activity_fixture(scope) |> Repo.preload(:gear_items)
 
+      activity_minus_gear_ids = %{activity | gear_item_ids: nil}
+
       assert {:error, %Ecto.Changeset{}} =
                Activities.update_activity(scope, activity, @invalid_attrs)
 
-      assert activity == Activities.get_activity!(scope, activity.id)
+      assert activity_minus_gear_ids == Activities.get_activity!(scope, activity.id)
     end
 
     test "delete_activity/2 deletes the activity" do

@@ -26,10 +26,20 @@ defmodule Runny.Activities.Activity do
   @doc false
   def changeset(activity, attrs, user_scope) do
     activity
+    |> populate_gear_item_ids()
     |> cast(attrs, [:type, :start_time, :end_time, :distance, :notes, :data_file, :gear_item_ids])
     |> validate_required([:type, :start_time, :end_time, :distance, :notes, :data_file])
     |> put_change(:user_id, user_scope.user.id)
     |> update_gear()
+  end
+
+  defp populate_gear_item_ids(activity) do
+    gear_ids = 
+        if is_list(activity.gear_items), 
+          do: Enum.map(activity.gear_items, & &1.id), 
+          else: []
+
+    %{activity | gear_item_ids: gear_ids}
   end
 
   def update_gear(changeset) do
