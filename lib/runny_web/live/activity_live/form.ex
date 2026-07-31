@@ -13,7 +13,69 @@ defmodule RunnyWeb.ActivityLive.Form do
         <:subtitle>Use this form to manage activity records in your database.</:subtitle>
       </.header>
 
-      <.form for={@form} id="activity-form" phx-change="validate" phx-submit="save">
+      <.form for={@form} id="activity-form" phx-change="validate" phx-submit="save" multipart>
+        <div :if={@form[:data_file].value != nil} id="existing-data-file" class="mb-4 font-semibold">
+          Existing file: {@form[:data_file].value}
+        </div>
+
+        <div
+          :if={@form[:data_file].value == nil || @form[:data_file].value === ""}
+          id="new-data-file"
+          phx-drop-target={@uploads.data_file_upload.ref}
+          class="grid gap-4 mb-4"
+        >
+          <label class="label block text-sm">
+            FIT File
+            <span
+              :if={Keyword.has_key?(@form[:data_file].errors, :validation)}
+              class="text-red-600 font-bold ml-1"
+              title="This field is required"
+            >*</span>
+          </label>
+
+          <.live_file_input
+            upload={@uploads.data_file_upload}
+            class="h-24 p-2 border-2 border-dashed hover:bg-gray-200 cursor-pointer"
+          />
+
+          <article :for={entry <- @uploads.data_file_upload.entries} class="upload-entry">
+            <div class="font-semibold">{entry.client_name}</div>
+
+            <%!-- entry.progress will update automatically for in-flight entries --%>
+            <progress
+              value={entry.progress}
+              max="100"
+              class="w-64"
+            >
+              {entry.progress}%
+            </progress>
+
+            <%!-- a regular click event whose handler will invoke Phoenix.LiveView.cancel_upload/3 --%>
+            <button
+              type="button"
+              phx-click="cancel-upload"
+              phx-value-ref={entry.ref}
+              aria-label="cancel"
+              class="text-2xl cursor-pointer"
+            >
+              &times;
+            </button>
+
+            <%!-- Phoenix.Component.upload_errors/2 returns a list of error atoms --%>
+            <p
+              :for={err <- upload_errors(@uploads.data_file_upload, entry)}
+              class="alert alert-danger"
+            >
+              {error_to_string(err)}
+            </p>
+          </article>
+
+          <%!-- Phoenix.Component.upload_errors/1 returns a list of error atoms --%>
+          <p :for={err <- upload_errors(@uploads.data_file_upload)} class="alert alert-danger">
+            {error_to_string(err)}
+          </p>
+        </div>
+
         <.input
           field={@form[:type]}
           type="select"
@@ -25,7 +87,6 @@ defmodule RunnyWeb.ActivityLive.Form do
         <.input field={@form[:end_time]} type="datetime-local" label="End time" />
         <.input field={@form[:distance]} type="number" label="Distance" step="any" />
         <.input field={@form[:notes]} type="textarea" label="Notes" />
-        <.input field={@form[:data_file]} type="text" label="Data file" />
 
         <.input
           field={@form[:gear_item_ids]}
@@ -51,7 +112,14 @@ defmodule RunnyWeb.ActivityLive.Form do
      socket
      |> assign(:return_to, return_to(params["return_to"]))
      |> assign(:gear_items, gear_items(socket.assigns.current_scope))
-     |> apply_action(socket.assigns.live_action, params)}
+     |> apply_action(socket.assigns.live_action, params)
+     |> assign(:uploaded_files, [])
+     |> allow_upload(:data_file_upload,
+       accept: ~w(.fit),
+       max_entries: 1,
+       max_file_size: 100_000_000,
+       chunk_timeout: 300_000
+     )}
   end
 
   defp return_to("show"), do: "show"
@@ -88,7 +156,28 @@ defmodule RunnyWeb.ActivityLive.Form do
   end
 
   def handle_event("save", %{"activity" => activity_params}, socket) do
+    file_path = consume_data_file(socket)
+
+    activity_params =
+      if file_path,
+        do: Map.put(activity_params, "data_file", file_path),
+        else: activity_params
+
     save_activity(socket, socket.assigns.live_action, activity_params)
+  end
+
+  @impl true
+  def handle_event("cancel-upload", %{"ref" => ref}, socket) do
+    {:noreply, cancel_upload(socket, :data_file_upload, ref)}
+  end
+
+  defp consume_data_file(socket) do
+    consume_uploaded_entries(socket, :data_file_upload, fn %{path: path}, _entry ->
+      dest = Path.join([:code.priv_dir(:runny), "static", "uploads", Path.basename(path)])
+      File.cp!(path, dest)
+      {:ok, "/uploads/#{Path.basename(dest)}"}
+    end)
+    |> List.first()
   end
 
   defp save_activity(socket, :edit, activity_params) do
@@ -140,4 +229,8 @@ defmodule RunnyWeb.ActivityLive.Form do
 
   defp return_path(_scope, "index", _activity), do: ~p"/activities"
   defp return_path(_scope, "show", activity), do: ~p"/activities/#{activity}"
+
+  defp error_to_string(:too_large), do: "Too large"
+  defp error_to_string(:too_many_files), do: "You have selected too many files"
+  defp error_to_string(:not_accepted), do: "You have selected an unacceptable file type"
 end

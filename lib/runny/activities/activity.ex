@@ -34,10 +34,10 @@ defmodule Runny.Activities.Activity do
   end
 
   defp populate_gear_item_ids(activity) do
-    gear_ids = 
-        if is_list(activity.gear_items), 
-          do: Enum.map(activity.gear_items, & &1.id), 
-          else: []
+    gear_ids =
+      if is_list(activity.gear_items),
+        do: Enum.map(activity.gear_items, & &1.id),
+        else: []
 
     %{activity | gear_item_ids: gear_ids}
   end

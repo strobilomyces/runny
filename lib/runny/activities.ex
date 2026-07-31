@@ -57,6 +57,7 @@ defmodule Runny.Activities do
   def list_public_activities() do
     Activity
     |> preload([:user, :gear_items])
+    |> order_by(desc: :start_time)
     |> Repo.all()
   end
 

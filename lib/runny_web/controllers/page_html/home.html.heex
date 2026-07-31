@@ -1,17 +1,17 @@
 <Layouts.app flash={@flash} current_scope={@current_scope}>
   <h1 class="text-3xl font-bold">Feed</h1>
 
-  <article class="mt-8 max-w-prose grid gap-8">
-    <section :for={a <- @activities} class="p-4 border grid gap-8">
-      <div class="grid gap-8">
-        <div class="grid grid-cols-2 space-between items-center">
-          <h1 class="text-lg font-semibold">{a.user.display_name}</h1>
+  <article class="mt-8 max-w-3xl grid gap-8">
+    <section :for={a <- @activities} class="pb-4 border grid gap-8">
+      <div class="grid grid-cols-2 space-between items-center py-2 px-4 border-b bg-neutral-300">
+        <h1 class="text-lg font-semibold">{a.user.display_name}</h1>
 
-          <span class="justify-self-end">
-            {Calendar.strftime(a.start_time, "%Y-%m-%d %H:%M:%S")}
-          </span>
-        </div>
+        <span class="justify-self-end">
+          {Calendar.strftime(a.start_time, "%Y-%m-%d at %H:%M:%S")}
+        </span>
+      </div>
 
+      <div class="px-4 grid gridgap-2">
         <div class="text-xl font-semibold">{a.type}</div>
 
         <div>
@@ -23,7 +23,7 @@
         </div>
       </div>
 
-      <div :if={length(a.gear_items) > 0} class="grid gap-2">
+      <div :if={length(a.gear_items) > 0} class="grid px-4">
         <div class="text-lg font-semibold">Gear</div>
 
         <ul class="list-disc list-inside">
