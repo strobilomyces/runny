@@ -62,14 +62,8 @@ defmodule RunnyWeb.ActivityLive.Index do
   def handle_event("delete", %{"id" => id}, socket) do
     activity = Activities.get_activity!(socket.assigns.current_scope, id)
 
-    env = Application.get_env(:runny, :env)
-
     file_to_delete =
-      if env == :dev || env == :test do
-        Path.join("priv/static/", activity.data_file)
-      else
-        Path.join("/app/", activity.data_file)
-      end
+      Path.join(Application.get_env(:runny, :uploads)[:upload_dir], activity.data_file)
 
     {:ok, _} = Activities.delete_activity(socket.assigns.current_scope, activity)
 

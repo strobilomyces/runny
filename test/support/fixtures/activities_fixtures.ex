@@ -10,11 +10,9 @@ defmodule Runny.ActivitiesFixtures do
   def activity_fixture(scope, attrs \\ %{}) do
     attrs =
       Enum.into(attrs, %{
-        data_file: "uploads/run.fit",
+        data_file: "/uploads/run.fit",
         distance: 120.5,
-        end_time: ~U[2026-07-29 10:48:00Z],
         notes: "some notes",
-        start_time: ~U[2026-07-29 10:48:00Z],
         type: "Run"
       })
 

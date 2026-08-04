@@ -2,16 +2,6 @@ defmodule Runny.DataCase do
   @moduledoc """
   This module defines the setup for tests requiring
   access to the application's data layer.
-
-  You may define functions here to be used as helpers in
-  your tests.
-
-  Finally, if the test case interacts with the database,
-  we enable the SQL sandbox, so changes done to the database
-  are reverted at the end of every test. If you are using
-  PostgreSQL, you can even run database tests asynchronously
-  by setting `use Runny.DataCase, async: true`, although
-  this option is not recommended for other databases.
   """
 
   use ExUnit.CaseTemplate
@@ -28,7 +18,12 @@ defmodule Runny.DataCase do
   end
 
   setup tags do
+    # 1. Handle standard Ecto sandbox isolation
     Runny.DataCase.setup_sandbox(tags)
+    
+    # 2. Automatically copy the test file and register the clean up callback
+    Runny.DataCase.setup_test_uploads()
+
     :ok
   end
 
@@ -41,12 +36,33 @@ defmodule Runny.DataCase do
   end
 
   @doc """
+  Ensures upload directory exists, copies test file, and cleans up on exit.
+  """
+  def setup_test_uploads do
+    # Moves up one level to look inside fixtures/
+    source_path = Path.expand("../support/fixtures/run.fit", __DIR__)
+    
+    dest_dir = Path.expand("../../priv/static/uploads", __DIR__)
+    dest_path = Path.join(dest_dir, "run.fit")
+
+    File.mkdir_p!(dest_dir)
+    
+    case File.read(source_path) do
+      {:ok, binary} ->
+        # Overwrite safely if it exists, creating it if it doesn't
+        File.write!(dest_path, binary, [:write])
+        
+      {:error, reason} ->
+        raise "Cannot find FIT file at: #{source_path}. Reason: #{inspect(reason)}"
+    end
+
+    on_exit(fn ->
+      File.rm(dest_path)
+    end)
+  end
+
+  @doc """
   A helper that transforms changeset errors into a map of messages.
-
-      assert {:error, changeset} = Accounts.create_user(%{password: "short"})
-      assert "password is too short" in errors_on(changeset).password
-      assert %{password: ["password is too short"]} = errors_on(changeset)
-
   """
   def errors_on(changeset) do
     Ecto.Changeset.traverse_errors(changeset, fn {message, opts} ->

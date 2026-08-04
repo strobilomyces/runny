@@ -27,10 +27,47 @@ defmodule Runny.Activities.Activity do
   def changeset(activity, attrs, user_scope) do
     activity
     |> populate_gear_item_ids()
-    |> cast(attrs, [:type, :start_time, :end_time, :distance, :notes, :data_file, :gear_item_ids])
-    |> validate_required([:type, :start_time, :end_time, :distance, :notes, :data_file])
+    |> cast(attrs, [:type, :notes, :data_file, :gear_item_ids])
+    |> validate_required([:type, :notes, :data_file])
     |> put_change(:user_id, user_scope.user.id)
     |> update_gear()
+  end
+
+  # Get time and distance data from .FIT file
+  def add_params_from_fit_file(changeset) do
+    if changeset.valid? do
+      data_file = get_field(changeset, :data_file)
+
+      dest =
+        Path.join(Application.get_env(:runny, :uploads)[:upload_dir], data_file)
+
+      case FitFile.from_file(dest) do
+        {:ok, records} ->
+          session = Enum.find(records, fn r -> r.kind == "session" end)
+
+          # Get time strings and convert to utc_datetime
+          {:ok, start_time, _} =
+            DateTime.from_iso8601(FitFile.DataRecord.get_field_value(session, "start_time"))
+
+          # timestamp field is when user pressed stop
+          {:ok, end_time, _} =
+            DateTime.from_iso8601(FitFile.DataRecord.get_field_value(session, "timestamp"))
+
+          # total_distance is in meters--convert to kilometers
+          distance =
+            String.to_float(FitFile.DataRecord.get_field_value(session, "total_distance")) / 1000
+
+          changeset
+          |> put_change(:start_time, start_time)
+          |> put_change(:end_time, end_time)
+          |> put_change(:distance, distance)
+
+        {:error, reason} ->
+          {:error, reason}
+      end
+    else
+      changeset
+    end
   end
 
   defp populate_gear_item_ids(activity) do

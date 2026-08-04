@@ -6,17 +6,11 @@ defmodule RunnyWeb.ActivityLiveTest do
 
   @create_attrs %{
     type: "Run",
-    start_time: "2026-07-29T10:48:00Z",
-    end_time: "2026-07-29T10:48:00Z",
-    distance: 120.5,
     notes: "some notes"
   }
 
   @update_attrs %{
     type: "Trail Run",
-    start_time: "2026-07-30T10:48:00Z",
-    end_time: "2026-07-30T10:48:00Z",
-    distance: 456.7,
     notes: "some updated notes"
   }
 
@@ -60,7 +54,7 @@ defmodule RunnyWeb.ActivityLiveTest do
         file_input(form_live, "#activity-form", :data_file_upload, [
           %{
             name: "run.fit",
-            content: File.read!("test/support/run.fit"),
+            content: File.read!("test/support/fixtures/run.fit"),
             type: "application/vnd.ant.fit"
           }
         ])
@@ -114,9 +108,6 @@ defmodule RunnyWeb.ActivityLiveTest do
 
     test "deletes activity in listing", %{conn: conn, activity: activity} do
       {:ok, index_live, _html} = live(conn, ~p"/activities")
-
-      # Very hacky way to get a file fixture!
-      File.cp!("test/support/run.fit", "priv/static/uploads/run.fit")
 
       assert index_live |> element("#activities-#{activity.id} a", "Delete") |> render_click()
       refute has_element?(index_live, "#activities-#{activity.id}")

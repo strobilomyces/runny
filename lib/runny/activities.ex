@@ -96,6 +96,7 @@ defmodule Runny.Activities do
     with {:ok, activity = %Activity{}} <-
            %Activity{}
            |> Activity.changeset(attrs, scope)
+           |> Activity.add_params_from_fit_file()
            |> Repo.insert() do
       broadcast_activity(scope, {:created, activity})
       {:ok, activity}

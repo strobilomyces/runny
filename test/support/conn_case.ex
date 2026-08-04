@@ -33,6 +33,7 @@ defmodule RunnyWeb.ConnCase do
 
   setup tags do
     Runny.DataCase.setup_sandbox(tags)
+    Runny.DataCase.setup_test_uploads()
     {:ok, conn: Phoenix.ConnTest.build_conn()}
   end
 

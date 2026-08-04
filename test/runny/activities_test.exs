@@ -11,11 +11,7 @@ defmodule Runny.ActivitiesTest do
 
     @invalid_attrs %{
       type: nil,
-      start_time: nil,
-      end_time: nil,
-      distance: nil,
-      notes: nil,
-      data_file: nil
+      notes: nil
     }
 
     test "list_activities/1 returns all scoped activities" do
@@ -47,23 +43,20 @@ defmodule Runny.ActivitiesTest do
 
     test "create_activity/2 with valid data creates a activity" do
       valid_attrs = %{
-        type: "some type",
-        start_time: ~U[2026-07-29 10:48:00Z],
-        end_time: ~U[2026-07-29 10:48:00Z],
-        distance: 120.5,
+        type: "Run",
         notes: "some notes",
-        data_file: "some data_file"
+        data_file: "/uploads/run.fit"
       }
 
       scope = user_scope_fixture()
 
       assert {:ok, %Activity{} = activity} = Activities.create_activity(scope, valid_attrs)
-      assert activity.type == "some type"
-      assert activity.start_time == ~U[2026-07-29 10:48:00Z]
-      assert activity.end_time == ~U[2026-07-29 10:48:00Z]
-      assert activity.distance == 120.5
+      assert activity.type == "Run"
+      assert activity.start_time == ~U[2026-07-14 07:09:42Z]
+      assert activity.end_time == ~U[2026-07-14 07:15:13Z]
+      assert activity.distance == 1.02268
       assert activity.notes == "some notes"
-      assert activity.data_file == "some data_file"
+      assert activity.data_file == "/uploads/run.fit"
       assert activity.user_id == scope.user.id
     end
 
@@ -77,23 +70,15 @@ defmodule Runny.ActivitiesTest do
       activity = activity_fixture(scope)
 
       update_attrs = %{
-        type: "some updated type",
-        start_time: ~U[2026-07-30 10:48:00Z],
-        end_time: ~U[2026-07-30 10:48:00Z],
-        distance: 456.7,
-        notes: "some updated notes",
-        data_file: "some updated data_file"
+        type: "Trail Run",
+        notes: "some updated notes"
       }
 
       assert {:ok, %Activity{} = activity} =
                Activities.update_activity(scope, activity, update_attrs)
 
-      assert activity.type == "some updated type"
-      assert activity.start_time == ~U[2026-07-30 10:48:00Z]
-      assert activity.end_time == ~U[2026-07-30 10:48:00Z]
-      assert activity.distance == 456.7
+      assert activity.type == "Trail Run"
       assert activity.notes == "some updated notes"
-      assert activity.data_file == "some updated data_file"
     end
 
     test "update_activity/3 with invalid scope raises" do

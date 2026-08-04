@@ -82,10 +82,6 @@ defmodule RunnyWeb.ActivityLive.Form do
           label="Type"
           options={activity_types()}
         />
-
-        <.input field={@form[:start_time]} type="datetime-local" label="Start time" />
-        <.input field={@form[:end_time]} type="datetime-local" label="End time" />
-        <.input field={@form[:distance]} type="number" label="Distance" step="any" />
         <.input field={@form[:notes]} type="textarea" label="Notes" />
 
         <.input
@@ -175,14 +171,8 @@ defmodule RunnyWeb.ActivityLive.Form do
     consume_uploaded_entries(socket, :data_file_upload, fn %{path: path}, entry ->
       data_file = Path.basename(path) <> Path.extname(entry.client_name)
 
-      env = Application.get_env(:runny, :env)
-
       dest =
-        if env == :dev || env == :test do
-          Path.join("priv/static/uploads", data_file)
-        else
-          Path.join("/app/uploads", data_file)
-        end
+        Path.join("#{Application.get_env(:runny, :uploads)[:upload_dir]}/uploads", data_file)
 
       File.cp!(path, dest)
 
