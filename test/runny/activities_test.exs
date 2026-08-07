@@ -29,7 +29,7 @@ defmodule Runny.ActivitiesTest do
 
     test "get_activity!/2 returns the activity with given id" do
       scope = user_scope_fixture()
-      activity = activity_fixture(scope) |> Repo.preload(:gear_items)
+      activity = activity_fixture(scope) |> Repo.preload([:lap_segments, :gear_items])
       other_scope = user_scope_fixture()
 
       activity_minus_gear_ids = %{activity | gear_item_ids: nil}
@@ -54,7 +54,7 @@ defmodule Runny.ActivitiesTest do
       assert activity.type == "Run"
       assert activity.start_time == ~U[2026-07-14 07:09:42Z]
       assert activity.end_time == ~U[2026-07-14 07:15:13Z]
-      assert activity.distance == 1.02268
+      assert activity.total_distance / 1000 == 1.02268
       assert activity.notes == "some notes"
       assert activity.data_file == "/uploads/run.fit"
       assert activity.user_id == scope.user.id
@@ -93,7 +93,7 @@ defmodule Runny.ActivitiesTest do
 
     test "update_activity/3 with invalid data returns error changeset" do
       scope = user_scope_fixture()
-      activity = activity_fixture(scope) |> Repo.preload(:gear_items)
+      activity = activity_fixture(scope) |> Repo.preload([:lap_segments, :gear_items])
 
       activity_minus_gear_ids = %{activity | gear_item_ids: nil}
 

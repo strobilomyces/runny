@@ -74,7 +74,9 @@ defmodule Runny.MixProject do
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.2.0"},
       {:bandit, "~> 1.5"},
-      {:fit_file, "~> 0.1.4"}
+      {:fit_file, "~> 0.1.4"},
+      {:geo, "~> 3.5"},
+      {:geo_postgis, "~> 3.7"}
     ]
   end
 

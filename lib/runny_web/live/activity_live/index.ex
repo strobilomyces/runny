@@ -24,7 +24,7 @@ defmodule RunnyWeb.ActivityLive.Index do
         <:col :let={{_id, activity}} label="Type">{activity.type}</:col>
         <:col :let={{_id, activity}} label="Start time">{activity.start_time}</:col>
         <:col :let={{_id, activity}} label="End time">{activity.end_time}</:col>
-        <:col :let={{_id, activity}} label="Distance">{activity.distance}</:col>
+        <:col :let={{_id, activity}} label="Distance">{activity.total_distance}</:col>
         <:col :let={{_id, activity}} label="Notes">{activity.notes}</:col>
         <:col :let={{_id, activity}} label="Data file">{activity.data_file}</:col>
         <:action :let={{_id, activity}}>

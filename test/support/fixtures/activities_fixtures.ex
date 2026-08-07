@@ -11,7 +11,7 @@ defmodule Runny.ActivitiesFixtures do
     attrs =
       Enum.into(attrs, %{
         data_file: "/uploads/run.fit",
-        distance: 120.5,
+        total_distance: 120.5,
         notes: "some notes",
         type: "Run"
       })

@@ -18,7 +18,7 @@ defmodule RunnyWeb.ActivityLiveTest do
   #  type: nil,
   #  start_time: nil,
   #  end_time: nil,
-  #  distance: nil,
+  #  total_distance: nil,
   #  notes: nil
   # }
 
@@ -68,7 +68,7 @@ defmodule RunnyWeb.ActivityLiveTest do
                |> follow_redirect(conn, ~p"/activities")
 
       html = render(index_live)
-      assert html =~ "Activity created successfully"
+      assert html =~ "Activity and GPS segments created successfully"
       assert html =~ "Run"
 
       assert html =~ @create_attrs.notes

@@ -23,6 +23,11 @@ defmodule RunnyWeb.Router do
     get "/", PageController, :home
   end
 
+  scope "/api", RunnyWeb.Api do
+    pipe_through :api
+    get "/activities/:activity_id/geojson", MapController, :activity_geojson
+  end
+
   # Other scopes may use custom stacks.
   # scope "/api", RunnyWeb do
   #   pipe_through :api

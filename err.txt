@@ -1,0 +1,116 @@
+[
+  %FitFile.DataRecord{
+    kind: "file_id",
+    fields: [
+      %FitFile.DataField{name: "type", value: "activity", units: nil},
+      %FitFile.DataField{name: "manufacturer", value: "garmin", units: nil},
+      %FitFile.DataField{name: "garmin_product", value: "fr45", units: nil},
+      %FitFile.DataField{name: "serial_number", value: "3437644332", units: nil},
+      %FitFile.DataField{
+        name: "time_created",
+        value: "2024-04-11T12:30:33+02:00",
+        units: nil
+      }
+    ]
+  },
+  %FitFile.DataRecord{
+    kind: "file_creator",
+    fields: [
+      %FitFile.DataField{name: "software_version", value: "540", units: nil},
+      %FitFile.DataField{name: "unknown_field_2", value: "", units: nil}
+    ]
+  },
+  %FitFile.DataRecord{
+    kind: "288",
+    fields: [
+      %FitFile.DataField{name: "unknown_field_0", value: "18", units: nil},
+      %FitFile.DataField{name: "unknown_field_1", value: "48", units: nil},
+      %FitFile.DataField{name: "unknown_field_2", value: "9", units: nil},
+      %FitFile.DataField{
+        name: "unknown_field_253",
+        value: "1081765833",
+        units: nil
+      }
+    ]
+  },
+  %FitFile.DataRecord{
+    kind: "event",
+    fields: [
+      %FitFile.DataField{name: "event", value: "timer", units: nil},
+      %FitFile.DataField{name: "event_type", value: "start", units: nil},
+      %FitFile.DataField{name: "timer_trigger", value: "manual", units: nil},
+      %FitFile.DataField{name: "event_group", value: "0", units: nil},
+      %FitFile.DataField{
+        name: "timestamp",
+        value: "2024-04-11T12:30:33+02:00",
+        units: "s"
+      }
+    ]
+  },
+  %FitFile.DataRecord{
+    kind: "device_info",
+    fields: [
+      %FitFile.DataField{name: "device_index", value: "creator", units: nil},
+      %FitFile.DataField{name: "manufacturer", value: "garmin", units: nil},
+      %FitFile.DataField{name: "serial_number", value: "3437644332", units: nil},
+      %FitFile.DataField{name: "garmin_product", value: "fr45", units: nil},
+      %FitFile.DataField{name: "software_version", value: "5.4", units: nil},
+      %FitFile.DataField{name: "unknown_field_17", value: "", units: nil},
+      %FitFile.DataField{name: "source_type", value: "local", units: nil},
+      %FitFile.DataField{
+        name: "timestamp",
+        value: "2024-04-11T12:30:33+02:00",
+        units: "s"
+      }
+    ]
+  },
+  %FitFile.DataRecord{
+    kind: "device_info",
+    fields: [
+      %FitFile.DataField{name: "device_index", value: "1", units: nil},
+      %FitFile.DataField{name: "local_device_type", value: "gps", units: nil},
+      %FitFile.DataField{name: "manufacturer", value: "garmin", units: nil},
+      %FitFile.DataField{name: "garmin_product", value: "4197", units: nil},
+      %FitFile.DataField{name: "software_version", value: "6.01", units: nil},
+      %FitFile.DataField{name: "unknown_field_17", value: "", units: nil},
+      %FitFile.DataField{name: "source_type", value: "local", units: nil},
+      %FitFile.DataField{
+        name: "timestamp",
+        value: "2024-04-11T12:30:33+02:00",
+        units: "s"
+      }
+    ]
+  },
+  %FitFile.DataRecord{
+    kind: "device_info",
+    fields: [
+      %FitFile.DataField{name: "device_index", value: "2", units: nil},
+      %FitFile.DataField{
+        name: "local_device_type",
+        value: "accelerometer",
+        units: nil
+      },
+      %FitFile.DataField{name: "manufacturer", value: "0", units: nil},
+      %FitFile.DataField{name: "product", value: "17150", units: nil},
+      %FitFile.DataField{name: "software_version", value: "0", units: nil},
+      %FitFile.DataField{name: "unknown_field_17", value: "", units: nil},
+      %FitFile.DataField{name: "source_type", value: "local", units: nil},
+      %FitFile.DataField{
+        name: "timestamp",
+        value: "2024-04-11T12:30:33+02:00",
+        units: "s"
+      }
+    ]
+  },
+  %FitFile.DataRecord{
+    kind: "device_info",
+    fields: [
+      %FitFile.DataField{name: "device_index", value: "3", units: nil},
+      %FitFile.DataField{name: "local_device_type", value: "whr", units: nil},
+      %FitFile.DataField{name: "software_version", value: "0.05", units: nil},
+      %FitFile.DataField{name: "unknown_field_17", value: "", units: nil},
+      ...
+    ]
+  },
+  ...
+]

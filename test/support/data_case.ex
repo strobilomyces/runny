@@ -20,7 +20,7 @@ defmodule Runny.DataCase do
   setup tags do
     # 1. Handle standard Ecto sandbox isolation
     Runny.DataCase.setup_sandbox(tags)
-    
+
     # 2. Automatically copy the test file and register the clean up callback
     Runny.DataCase.setup_test_uploads()
 
@@ -41,17 +41,17 @@ defmodule Runny.DataCase do
   def setup_test_uploads do
     # Moves up one level to look inside fixtures/
     source_path = Path.expand("../support/fixtures/run.fit", __DIR__)
-    
+
     dest_dir = Path.expand("../../priv/static/uploads", __DIR__)
     dest_path = Path.join(dest_dir, "run.fit")
 
     File.mkdir_p!(dest_dir)
-    
+
     case File.read(source_path) do
       {:ok, binary} ->
         # Overwrite safely if it exists, creating it if it doesn't
         File.write!(dest_path, binary, [:write])
-        
+
       {:error, reason} ->
         raise "Cannot find FIT file at: #{source_path}. Reason: #{inspect(reason)}"
     end
