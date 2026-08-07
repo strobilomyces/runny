@@ -42,7 +42,7 @@ defmodule RunnyWeb.ActivityLive.Show do
           id="activity-route-map"
           phx-hook="ActivityMapHook"
           data-geojson-url={~p"/api/activities/#{@activity.id}/geojson"}
-          class="w-[512px] h-[512px] bg-gray-100 shadow-sm overflow-hidden relative"
+          class="w-[768px] h-[768px] bg-gray-100 shadow-sm overflow-hidden relative"
         >
           <div class="absolute inset-0 flex items-center justify-center bg-gray-50 bg-opacity-70 z-10 map-loader">
             <span class="text-sm font-medium text-gray-500 animate-pulse">Initializing map coordinates...</span>
@@ -50,20 +50,7 @@ defmodule RunnyWeb.ActivityLive.Show do
         </div>
       </div>
 
-      <.list>
-        <:item title="Notes">{@activity.notes}</:item>
-        <:item title="Total Ascent">{@activity.total_ascent} m</:item>
-        <:item title="Total Descent">{@activity.total_descent} m</:item>
-
-        <:item title="Avg Heart Rate">{@activity.avg_heart_rate} bpm</:item>
-        <:item title="Max Heart Rate">{@activity.max_heart_rate} bpm</:item>
-        <:item title="Min Heart Rate">{@activity.min_heart_rate} bpm</:item>
-
-        <:item title="Device Make">{String.capitalize(@activity.device_manufacturer)}</:item>
-        <:item title="Device Model">{String.capitalize(@activity.device_model)}</:item>
-      </.list>
-
-      <div class="mt-8">
+      <div class="mt-8 max-w-3xl">
         <h3 class="text-base font-semibold leading-7 text-gray-900">Lap Segments</h3>
 
         <p :if={Enum.empty?(@activity.lap_segments)} class="mt-2 text-sm text-gray-500">
@@ -99,6 +86,19 @@ defmodule RunnyWeb.ActivityLive.Show do
           </table>
         </div>
       </div>
+
+      <.list>
+        <:item title="Notes">{@activity.notes}</:item>
+        <:item title="Total Ascent">{@activity.total_ascent} m</:item>
+        <:item title="Total Descent">{@activity.total_descent} m</:item>
+
+        <:item title="Avg Heart Rate">{@activity.avg_heart_rate} bpm</:item>
+        <:item title="Max Heart Rate">{@activity.max_heart_rate} bpm</:item>
+        <:item title="Min Heart Rate">{@activity.min_heart_rate} bpm</:item>
+
+        <:item title="Device Make">{String.capitalize(@activity.device_manufacturer)}</:item>
+        <:item title="Device Model">{String.capitalize(@activity.device_model)}</:item>
+      </.list>
     </Layouts.app>
     """
   end
