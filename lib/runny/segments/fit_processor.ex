@@ -63,16 +63,11 @@ defmodule Runny.Segments.FitProcessor do
                   heart_rate: pt.heart_rate,
                   speed: pt.speed,
                   distance_offset: pt.distance_offset,
-
-                  # FIX: Force Postgrex to handle the GeoJSON string structure natively
                   geom: pt.geom
                 }
               end)
 
             unless Enum.empty?(db_payload) do
-              # Since insert_all bypasses schema extensions, wrap the geometry mapping safely 
-              # using database fragments if Postgrex throws type validation errors.
-              # Alternatively, use structured iterative insertion if payload volume is stable.
               Enum.each(db_payload, fn point_data ->
                 %Trackpoint{}
                 |> Trackpoint.changeset(point_data)

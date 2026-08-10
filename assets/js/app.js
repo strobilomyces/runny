@@ -26,12 +26,13 @@ import {hooks as colocatedHooks} from "phoenix-colocated/runny"
 import topbar from "../vendor/topbar"
 
 import ActivityMapHook from "./hooks/activity_map_hook"
+import { HeartRateChart } from "./hooks/heart_rate_chart"
 
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
 const liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
   params: {_csrf_token: csrfToken},
-  hooks: {...colocatedHooks, ActivityMapHook},
+  hooks: {...colocatedHooks, ActivityMapHook, HeartRateChart},
 })
 
 // Show progress bar on live navigation and form submits

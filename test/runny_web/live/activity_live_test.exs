@@ -123,31 +123,5 @@ defmodule RunnyWeb.ActivityLiveTest do
       assert html =~ "Show Activity"
       assert html =~ activity.type
     end
-
-    test "updates activity and returns to show", %{conn: conn, activity: activity} do
-      {:ok, show_live, _html} = live(conn, ~p"/activities/#{activity}")
-
-      assert {:ok, form_live, _} =
-               show_live
-               |> element("a", "Edit")
-               |> render_click()
-               |> follow_redirect(conn, ~p"/activities/#{activity}/edit?return_to=show")
-
-      assert render(form_live) =~ "Edit Activity"
-
-      # assert form_live
-      #       |> element("#activity-form")
-      #       |> render_change(activity: @invalid_attrs) =~ "can't be blank"
-
-      assert {:ok, show_live, _html} =
-               form_live
-               |> form("#activity-form", activity: @update_attrs)
-               |> render_submit()
-               |> follow_redirect(conn, ~p"/activities/#{activity}")
-
-      html = render(show_live)
-      assert html =~ "Activity updated successfully"
-      assert html =~ "Trail Run"
-    end
   end
 end

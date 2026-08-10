@@ -1,5 +1,8 @@
 {
   "devDependencies": {
     "leaflet": "^1.9.4"
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1"
   }
 }
