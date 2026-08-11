@@ -2,7 +2,6 @@ defmodule RunnyWeb.ActivityLive.Show do
   use RunnyWeb, :live_view
 
   alias Runny.Activities
-  alias Runny.Segments
 
   @impl true
   def render(assigns) do
