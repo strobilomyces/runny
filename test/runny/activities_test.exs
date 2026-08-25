@@ -29,7 +29,7 @@ defmodule Runny.ActivitiesTest do
 
     test "get_activity!/2 returns the activity with given id" do
       scope = user_scope_fixture()
-      activity = activity_fixture(scope) |> Repo.preload([:lap_segments, :gear_items])
+      activity = activity_fixture(scope) |> Repo.preload([:user, :lap_segments, :gear_items])
       other_scope = user_scope_fixture()
 
       activity_minus_gear_ids = %{activity | gear_item_ids: nil}
@@ -93,7 +93,7 @@ defmodule Runny.ActivitiesTest do
 
     test "update_activity/3 with invalid data returns error changeset" do
       scope = user_scope_fixture()
-      activity = activity_fixture(scope) |> Repo.preload([:lap_segments, :gear_items])
+      activity = activity_fixture(scope) |> Repo.preload([:user, :lap_segments, :gear_items])
 
       activity_minus_gear_ids = %{activity | gear_item_ids: nil}
 

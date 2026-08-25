@@ -7,17 +7,27 @@ defmodule RunnyWeb.ActivityLive.Show do
   def render(assigns) do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <div class="my-4 max-w-3xl grid grid-cols-2 space-between items-center">
-        <h1 class="text-xl font-bold">{@activity.type}</h1>
+      <div class="grid gap-2">
+        <div class="flex gap-2 text-md font-bold">
+          <div>{@activity.user.display_name}</div>
 
-        <h2 class="text-md justify-self-end">
-          {Calendar.strftime(@activity.start_time, "%Y-%m-%d at %H:%M:%S")}
-        </h2>
+          <div>&ndash;</div>
 
-        <div>{@activity.device_model}</div>
+          <div>{@activity.type}</div>
+        </div>
+
+        <div class="flex gap-2 text-sm">
+          <div>
+            {Calendar.strftime(@activity.start_time, "%Y-%m-%d at %H:%M:%S")}
+          </div>
+
+          <div>&ndash;</div>
+
+          <div>{@activity.device_model}</div>
+        </div>
       </div>
 
-      <div class="my-4 max-w-xl grid grid-cols-3 gap-8">
+      <div class="my-6 max-w-xl grid grid-cols-3 gap-8">
         <div>
           <div>Distance</div>
           {Float.round(@activity.total_distance / 1000, 2)} km

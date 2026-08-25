@@ -77,7 +77,7 @@ defmodule Runny.Activities do
   """
   def get_activity!(%Scope{} = scope, id) do
     Repo.get_by!(Activity, id: id, user_id: scope.user.id)
-    |> Repo.preload([:lap_segments, :gear_items])
+    |> Repo.preload([:user, :lap_segments, :gear_items])
   end
 
   @doc """
